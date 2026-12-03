@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Salman Hadi — SRE & Platform Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050d1a;--panel:rgba(13,31,53,.72);--cyan:#00e5ff;--purple:#a855f7;--pink:#f472b6;--line:rgba(0,229,255,.16);--text:#cdd9e8;--dim:#8da2bb;--head:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--grad:linear-gradient(135deg,#00e5ff,#a855f7 55%,#f472b6)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{font:400 16px/1.6 'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;
+background-image:radial-gradient(600px 400px at 90% -5%,rgba(168,85,247,.16),transparent),radial-gradient(500px 400px at -5% 55%,rgba(0,229,255,.1),transparent),linear-gradient(rgba(0,229,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px);background-size:auto,auto,56px 56px,56px 56px;background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.ic{width:1.35em;height:1.35em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(.9rem + env(safe-area-inset-top,0px)) max(1.5rem,4vw) .9rem;background:rgba(5,13,26,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.logo{font:800 1.1rem var(--head)}
+.links{display:flex;gap:.4rem;align-items:center}
+.links a{display:flex;align-items:center;gap:.45rem;font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:.5rem .8rem;border-radius:6px;transition:.2s}
+.links a:hover{color:var(--cyan);background:rgba(0,229,255,.08)}
+.links a.pill{color:#001018;background:var(--grad);font-weight:500}
+main{max-width:1160px;margin:0 auto;padding:0 max(1.5rem,4vw)}
+section{padding:5.5rem 0 0}
+.h{display:flex;align-items:center;gap:.8rem;margin-bottom:2rem}
+.h .ic{color:var(--cyan);width:1.7em;height:1.7em;padding:.35em;border:1px solid var(--line);border-radius:10px;background:rgba(0,229,255,.06);box-sizing:content-box}
+.h h2{font:800 clamp(1.7rem,3.5vw,2.4rem)/1.1 var(--head);color:#eaf2fc;letter-spacing:-.01em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.6rem;backdrop-filter:blur(12px);transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(0,229,255,.38);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.chip{display:inline-block;font:400 .68rem var(--mono);padding:.25rem .6rem;border:1px solid var(--line);border-radius:999px;color:var(--dim)}
+#hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding-top:7rem}
+.tag{font:500 .74rem var(--mono);color:var(--cyan);letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:.6rem;margin-bottom:1.3rem}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+h1{font:800 clamp(3.2rem,8vw,6rem)/.95 var(--head);letter-spacing:-.03em;color:#f2f7ff}
+.roles{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0 1.2rem}
+.roles span{display:flex;align-items:center;gap:.5rem;font:600 .9rem var(--head);padding:.5rem .9rem;border-radius:999px;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.3);color:#e4d3fb}
+.sub{color:var(--dim);max-width:30em}
+.cta{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font:500 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.9rem 1.5rem;border-radius:8px;border:1px solid var(--line);color:var(--cyan);transition:.25s}
+.btn:hover{background:rgba(0,229,255,.1);border-color:var(--cyan)}
+.btn.p{background:var(--grad);color:#001018;border:0;box-shadow:0 0 30px rgba(0,229,255,.2)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 0 46px rgba(0,229,255,.38)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2.4rem;max-width:30rem}
+.mini div{display:flex;align-items:center;gap:.7rem;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.mini .ic{color:var(--pink);width:1.6em;height:1.6em}
+.mini b{display:block;font:800 1.5rem/1 var(--head)}
+.mini small{font:400 .6rem var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.dash{padding:0;overflow:hidden}
+.dash:hover{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid var(--line);font:500 .72rem var(--mono);color:var(--dim)}
+.ok{display:flex;align-items:center;gap:.5rem;color:#34d399}
+.beat{display:block;width:100%;height:70px;border-bottom:1px solid var(--line)}
+.beat path{fill:none;stroke:url(#g);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.2s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+.sig{display:grid;grid-template-columns:1fr 1fr}
+.sig div{padding:1rem 1.2rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sig div:nth-child(2n){border-right:0}.sig div:nth-child(n+3){border-bottom:0}
+.sig span{font:500 .66rem var(--mono);color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+.sig svg{display:block;width:100%;height:34px;margin-top:.5rem}
+.sig polyline{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dash small{display:block;padding:.6rem 1.2rem;font:400 .6rem var(--mono);color:#52667f;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.job{display:flex;gap:1rem;align-items:center;margin-bottom:1.3rem}
+.logo-b{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--grad);color:#001018;font:800 1.15rem var(--head)}
+.job h3{font:700 1.3rem var(--head);color:#f2f7ff}
+.job p{font:400 .7rem var(--mono);color:var(--cyan);letter-spacing:.06em}
+.role{font:600 .86rem var(--head);color:#d4b8fa;margin:-.4rem 0 1rem}
+.pts{list-style:none;display:grid;gap:.7rem}
+.pts li{display:flex;gap:.8rem;align-items:flex-start;font-size:.92rem;color:var(--dim)}
+.pts .ic{color:var(--cyan);margin-top:.15em}
+.pts b{color:var(--text);font-weight:500}
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.proj .card{display:flex;flex-direction:column;gap:.8rem}
+.pi{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--line);background:linear-gradient(135deg,rgba(0,229,255,.14),rgba(168,85,247,.14));color:var(--cyan)}
+.pi .ic{width:1.7em;height:1.7em}
+.proj h3{font:700 1.02rem/1.3 var(--head);color:#f2f7ff}
+.proj p{font-size:.88rem;color:var(--dim);flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.sk{display:flex;align-items:center;gap:.7rem;font:700 1rem var(--head);color:#f2f7ff;margin-bottom:1rem}
+.sk .ic{color:var(--purple);width:1.6em;height:1.6em}
+.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.cr{display:flex;gap:1rem;align-items:center;padding:1.2rem}
+.cb{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);flex:none}
+.cb.aws{color:#ff9900;background:rgba(255,153,0,.12);border-color:rgba(255,153,0,.3)}
+.cb.edu{color:var(--pink);background:rgba(244,114,182,.1);border-color:rgba(244,114,182,.3)}
+.cb svg.g{width:24px;height:24px}
+.cr b{display:block;font:600 .92rem/1.35 var(--head);color:#f2f7ff}
+.cr small{font:400 .66rem var(--mono);color:var(--dim)}
+#contact .card{text-align:center;padding:3.5rem 1.5rem;background:radial-gradient(ellipse at 50% 0,rgba(0,229,255,.08),transparent 70%),var(--panel)}
+#contact .card:hover{transform:none}
+#contact h2{font:800 clamp(1.8rem,4vw,2.7rem)/1.15 var(--head);color:#f2f7ff;margin:.4rem 0 .8rem}
+#contact p{color:var(--dim);max-width:30em;margin:0 auto 2rem}
+#contact .cta{justify-content:center;margin:0}
+footer{text-align:center;padding:3rem 1.5rem calc(2rem + env(safe-area-inset-bottom,0px));font:400 .64rem var(--mono);color:var(--dim);letter-spacing:.1em}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.js .rv.in{opacity:1;transform:none}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:900px){#hero{grid-template-columns:1fr;min-height:0;padding-bottom:1rem}.two,.proj,.skills,.creds{grid-template-columns:1fr}.links a:not(.pill){display:none}.mini{max-width:none}}
+@media(max-width:520px){.mini{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.beat path{stroke-dashoffset:0}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset=".55" stop-color="#a855f7"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+<symbol id="pulse" viewBox="0 0 24 24"><polyline points="2 12 7 12 9.5 5 14.5 19 17 12 22 12"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17.4 9.6 4.2 4.2 0 0 1 17 18z"/></symbol>
+<symbol id="term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><polyline points="7 10 10 12.5 7 15"/><line x1="12" y1="15" x2="17" y2="15"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><polyline points="8.5 12 11 14.5 15.5 9.5"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6.5" rx="2"/><rect x="3" y="13.5" width="18" height="6.5" rx="2"/><circle cx="7" cy="7.2" r=".6"/><circle cx="7" cy="16.8" r=".6"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><line x1="12" y1="10" x2="12" y2="14"/><circle cx="12" cy="17" r=".6"/></symbol>
+<symbol id="zap" viewBox="0 0 24 24"><polygon points="13 2 4 14 11 14 10 22 20 9.5 13 9.5"/></symbol>
+<symbol id="cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+<symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><polyline points="3.5 7 12 13 20.5 7"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><polygon points="12 3 21 8 12 13 3 8"/><polyline points="3 12 12 17 21 12"/><polyline points="3 16 12 21 21 16"/></symbol>
+<symbol id="brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><line x1="3" y1="13" x2="21" y2="13"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 1.7 4.5 4.5"/></symbol>
+<symbol id="clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="13" y2="15"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><line x1="3.5" y1="10" x2="20.5" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></symbol>
+<symbol id="wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 4.9 5L21 13l-8 8-3-3 8-8"/><path d="M10 18l-6.5-6.5a2.1 2.1 0 0 1 3-3L13 15"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></symbol>
+<symbol id="gg" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></symbol>
+</defs></svg>
+<script>document.documentElement.classList.add('js')</script>
+
+<nav>
+  <a class="logo grad" href="#top">SH//</a>
+  <div class="links">
+    <a href="#experience"><svg class="ic"><use href="#brief"/></svg>Experience</a>
+    <a href="#projects"><svg class="ic"><use href="#zap"/></svg>Projects</a>
+    <a href="#skills"><svg class="ic"><use href="#layers"/></svg>Skills</a>
+    <a href="services.html"><svg class="ic"><use href="#wrench"/></svg>Services</a>
+    <a class="pill" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main id="top">
+<div id="hero">
+  <div>
+    <p class="tag"><span class="dot"></span>Available for opportunities · Dublin</p>
+    <h1>Salman<br><span class="grad">Hadi</span></h1>
+    <div class="roles"><span><svg class="ic"><use href="#pulse"/></svg>Site Reliability Engineer</span><span><svg class="ic"><use href="#alert"/></svg>Incident Response Manager</span></div>
+    <p class="sub">7+ years keeping high-availability fintech and enterprise systems reliable, observable and resilient.</p>
+    <div class="cta"><a class="btn p" href="#experience">View work <svg class="ic"><use href="#go"/></svg></a><a class="btn" href="#contact">Get in touch</a></div>
+    <div class="mini">
+      <div><svg class="ic"><use href="#award"/></svg><span><b>7+</b><small>Years</small></span></div>
+      <div><svg class="ic"><use href="#cloud"/></svg><span><b>3</b><small>Clouds</small></span></div>
+      <div><svg class="ic"><use href="#pulse"/></svg><span><b>6</b><small>Obs. tools</small></span></div>
+    </div>
+  </div>
+  <div class="card dash rv" aria-hidden="true">
+    <div class="dh"><span>production / golden signals</span><span class="ok"><span class="dot"></span>Operational</span></div>
+    <svg class="beat" viewBox="0 0 400 70" preserveAspectRatio="none"><path pathLength="1" d="M0 38H70l12-24 14 46 12-22H190l10-18 12 34 10-16H400"/></svg>
+    <div class="sig">
+      <div><span>Latency</span><svg viewBox="0 0 120 34" preserveAspectRatio="none"><polyline stroke="#00e5ff" points="0,24 15,20 30,26 45,14 60,18 75,10 90,16 105,8 120,12"/></svg></div>
+      <div><span>Traffic</span><svg viewBox="0 0 120 34" preserveAspectRatio="none"><polyline stroke="#a855f7" points="0,28 15,22 30,24 45,16 60,20 75,12 90,18 105,10 120,6"/></svg></div>
+      <div><span>Errors</span><svg viewBox="0 0 120 34" preserveAspectRatio="none"><polyline stroke="#f472b6" points="0,30 20,30 40,28 60,30 80,29 100,30 120,30"/></svg></div>
+      <div><span>Saturation</span><svg viewBox="0 0 120 34" preserveAspectRatio="none"><polyline stroke="#34d399" points="0,22 20,20 40,22 60,18 80,19 100,16 120,17"/></svg></div>
+    </div>
+    <small>Illustrative view, not live data</small>
+  </div>
+</div>
+
+<section id="experience">
+  <div class="h rv"><svg class="ic"><use href="#brief"/></svg><h2>Experience</h2></div>
+  <div class="two">
+    <div class="card rv">
+      <div class="job"><div class="logo-b">FP</div><div><h3>FreedomPay</h3><p>Feb 2022 — Present · Dublin</p></div></div>
+      <div class="role">Senior Platform Operations Engineer (SRE)</div>
+      <ul class="pts">
+        <li><svg class="ic"><use href="#server"/></svg><span><b>Production ops</b> for a global cloud payment platform</span></li>
+        <li><svg class="ic"><use href="#bell"/></svg><span><b>Monitoring strategy</b> in Dynatrace, Splunk, New Relic, with less alert noise</span></li>
+        <li><svg class="ic"><use href="#alert"/></svg><span><b>Major incident response</b> and root cause analysis</span></li>
+        <li><svg class="ic"><use href="#term"/></svg><span><b>Python tooling</b> for incident timelines and P1 templates</span></li>
+        <li><svg class="ic"><use href="#clip"/></svg><span><b>Release readiness</b> frameworks across teams</span></li>
+        <li><svg class="ic"><use href="#db"/></svg><span><b>SQL investigations</b> to trace data flows</span></li>
+        <li><svg class="ic"><use href="#cal"/></svg><span><b>Weekly CAB reviews</b> for maintenance windows</span></li>
+      </ul>
+    </div>
+    <div class="card rv">
+      <div class="job"><div class="logo-b">V1</div><div><h3>Version 1</h3><p>Jan 2019 — Feb 2022 · Dublin</p></div></div>
+      <div class="role">Technology Consultant</div>
+      <ul class="pts">
+        <li><svg class="ic"><use href="#shield"/></svg><span><b>SME and lead analyst</b> for Revenue.ie customs applications</span></li>
+        <li><svg class="ic"><use href="#db"/></svg><span><b>SQL investigations</b> across Java and COBOL systems</span></li>
+        <li><svg class="ic"><use href="#term"/></svg><span><b>Bash automation</b> saving 30+ hours a month</span></li>
+        <li><svg class="ic"><use href="#cloud"/></svg><span><b>AWS migration</b> support from VMware and Hyper-V</span></li>
+        <li><svg class="ic"><use href="#users"/></svg><span><b>Training</b> and knowledge-sharing sessions</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="h rv"><svg class="ic"><use href="#zap"/></svg><h2>Projects</h2></div>
+  <div class="proj">
+    <div class="card rv"><div class="pi"><svg class="ic"><use href="#clock"/></svg></div><h3>Incident Timeline Automation</h3><p>Python tool that captures incident timelines automatically during P1s.</p><div class="tags"><span class="chip">Python</span><span class="chip">Automation</span><span class="chip">FreedomPay</span></div></div>
+    <div class="card rv"><div class="pi"><svg class="ic"><use href="#clip"/></svg></div><h3>P1 Incident Template Generator</h3><p>Pre-filled incident reports with service context and escalation paths.</p><div class="tags"><span class="chip">Python</span><span class="chip">Incident Response</span><span class="chip">FreedomPay</span></div></div>
+    <div class="card rv"><div class="pi"><svg class="ic"><use href="#pulse"/></svg></div><h3>Observability & Monitoring Strategy</h3><p>Consolidated thresholds and added synthetic monitoring for key user journeys.</p><div class="tags"><span class="chip">Dynatrace</span><span class="chip">Splunk</span><span class="chip">New Relic</span></div></div>
+    <div class="card rv"><div class="pi"><svg class="ic"><use href="#shield"/></svg></div><h3>Production Readiness Framework</h3><p>Pre-release checks for monitoring, runbooks, on-call and rollback.</p><div class="tags"><span class="chip">Operations</span><span class="chip">Release Mgmt</span><span class="chip">Fintech</span></div></div>
+    <div class="card rv"><div class="pi"><svg class="ic"><use href="#term"/></svg></div><h3>Bash Automation Suite</h3><p>Scripts for national customs infrastructure, saving 30+ hours a month.</p><div class="tags"><span class="chip">Bash</span><span class="chip">Linux</span><span class="chip">Version 1</span></div></div>
+    <div class="card rv"><div class="pi"><svg class="ic"><use href="#cloud"/></svg></div><h3>AWS Cloud Transformation</h3><p>Workload moves from on-premise VMware and Hyper-V to AWS.</p><div class="tags"><span class="chip">AWS</span><span class="chip">VMware</span><span class="chip">Hyper-V</span></div></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="h rv"><svg class="ic"><use href="#layers"/></svg><h2>Skills</h2></div>
+  <div class="skills">
+    <div class="card rv"><div class="sk"><svg class="ic"><use href="#cloud"/></svg>Cloud</div><div class="tags"><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">GCP</span><span class="chip">VMware</span><span class="chip">Hyper-V</span></div></div>
+    <div class="card rv"><div class="sk"><svg class="ic"><use href="#bell"/></svg>Monitoring</div><div class="tags"><span class="chip">Dynatrace</span><span class="chip">Splunk</span><span class="chip">New Relic</span><span class="chip">CloudWatch</span><span class="chip">Datadog</span><span class="chip">Pingdom</span></div></div>
+    <div class="card rv"><div class="sk"><svg class="ic"><use href="#zap"/></svg>Automation</div><div class="tags"><span class="chip">Python</span><span class="chip">Bash</span><span class="chip">SQL</span><span class="chip">SPL</span><span class="chip">DQL</span></div></div>
+    <div class="card rv"><div class="sk"><svg class="ic"><use href="#alert"/></svg>Incidents</div><div class="tags"><span class="chip">Incident Response</span><span class="chip">Root Cause Analysis</span><span class="chip">CAB Reviews</span><span class="chip">SRE</span></div></div>
+    <div class="card rv"><div class="sk"><svg class="ic"><use href="#server"/></svg>Systems</div><div class="tags"><span class="chip">Linux</span><span class="chip">Windows Server</span></div></div>
+    <div class="card rv"><div class="sk"><svg class="ic"><use href="#clip"/></svg>Tickets & docs</div><div class="tags"><span class="chip">Jira</span><span class="chip">Zendesk</span><span class="chip">Azure DevOps</span><span class="chip">Confluence</span><span class="chip">SharePoint</span></div></div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="h rv"><svg class="ic"><use href="#award"/></svg><h2>Credentials</h2></div>
+  <div class="creds">
+    <div class="card cr rv"><div class="cb aws"><svg class="ic"><use href="#cloud"/></svg></div><div><b>AWS Cloud Practitioner</b><small>Certification</small></div></div>
+    <div class="card cr rv"><div class="cb"><svg class="g" viewBox="0 0 48 48"><use href="#gg"/></svg></div><div><b>Google Cloud Platform Fundamentals</b><small>Certification</small></div></div>
+    <div class="card cr rv"><div class="cb"><svg class="g" viewBox="0 0 48 48"><use href="#gg"/></svg></div><div><b>Google SRE Fundamentals</b><small>Certification</small></div></div>
+    <div class="card cr rv"><div class="cb"><svg class="g" viewBox="0 0 48 48"><use href="#gg"/></svg></div><div><b>Google Project Management</b><small>Certification</small></div></div>
+    <div class="card cr rv"><div class="cb edu"><svg class="ic"><use href="#cap"/></svg></div><div><b>MSc Cloud Computing</b><small>National College of Ireland · 2017–18</small></div></div>
+    <div class="card cr rv"><div class="cb edu"><svg class="ic"><use href="#cap"/></svg></div><div><b>BEng Information Technology</b><small>University of Pune · 2011–16</small></div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="card rv">
+    <svg class="ic" style="width:2.2em;height:2.2em;color:var(--cyan)"><use href="#pulse"/></svg>
+    <h2>Let’s build something <span class="grad">reliable</span></h2>
+    <p>Looking for a Senior SRE or Incident Response role in Dublin or remote.</p>
+    <div class="cta">
+      <a class="btn p" href="mailto:mhadi.work@gmail.com"><svg class="ic"><use href="#mail"/></svg>Email</a>
+      <a class="btn" href="https://linkedin.com/in/salmanhadi/" target="_blank" rel="noopener noreferrer"><b style="font:700 .95rem var(--head)">in</b>LinkedIn</a>
+      <a class="btn" href="tel:+353894489719"><svg class="ic"><use href="#phone"/></svg>+353 894 489 719</a>
+      <a class="btn" href="services.html"><svg class="ic"><use href="#wrench"/></svg>Freelance services</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Salman Hadi · Built with obsession over reliability</footer>
+
+<script>
+(function(){var els=document.querySelectorAll('.rv');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)})})();
+</script>
+</body>
+</html>
